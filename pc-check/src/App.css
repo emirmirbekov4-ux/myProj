@@ -1,0 +1,595 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root {
+    --bg-body: #f4f5f7;
+    --bg-surface: #ffffff;
+    --border: #d1d5db;
+    --text-main: #09090b;
+    --text-muted: #6b7280;
+    --input-bg: #f9fafb;
+    --primary: #111827;
+    --primary-hover: #374151;
+    --accent: #2563eb;
+    --red: #dc2626;
+    --green: #059669;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --transition-smooth: all 0.2s ease-in-out;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+}
+
+.theme-dark {
+    --bg-body: #050505;
+    --bg-surface: #0a0a0c;
+    --border: #27272a;
+    --text-main: #f4f4f5;
+    --text-muted: #a1a1aa;
+    --input-bg: #000000;
+    --primary: #f4f4f5;
+    --primary-hover: #d4d4d8;
+    --accent: #3b82f6;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+}
+
+h3, 
+h4, 
+.g-fps, 
+.stat-pill strong, 
+.badge, 
+.btn-primary, 
+.btn-vs, 
+.model-btn, 
+.nav-logo {
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-logo {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    color: var(--text-main);
+    font-weight: bold;
+}
+
+
+.nav-links {
+    display: flex;
+    gap: 4px;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    padding: 4px;
+    border-radius: var(--radius-md);
+}
+
+.nav-links button {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    transition: var(--transition-smooth);
+}
+
+.nav-links button:hover {
+    color: var(--text-main);
+}
+
+.nav-links button.active {
+    color: var(--text-main);
+    background: var(--bg-surface);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-icon {
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-main);
+    transition: var(--transition-smooth);
+}
+
+.btn-icon:hover {
+    background-color: var(--text-main);
+    color: var(--bg-surface);
+}
+
+
+.main-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 24px;
+}
+
+.content-area {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow);
+    min-height: 500px;
+}
+
+/* Формы */
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 20px 0 8px;
+    color: var(--text-muted);
+}
+
+select {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-main);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+select:focus {
+    border-color: var(--text-main);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 16px;
+    margin-top: 24px;
+    background-color: var(--text-main);
+    color: var(--bg-surface);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+}
+
+.btn-primary.loading {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+/* Вкладка Сборка */
+.builder-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 40px;
+}
+
+.controls-card {
+    border-right: 1px solid var(--border);
+    padding-right: 40px;
+}
+
+.controls-card h3 {
+    margin-top: 0;
+    font-size: 16px;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+}
+
+.empty-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-md);
+    background: var(--input-bg);
+}
+
+.stats-header {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-pill {
+    padding: 12px 20px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.stat-pill strong {
+    color: var(--text-main);
+    margin-left: 8px;
+    font-size: 14px;
+}
+
+/* График Троттлинга */
+.graph-card {
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.graph-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+}
+
+.graph-header h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.badge-danger {
+    background: var(--input-bg);
+    color: var(--red);
+    border: 1px solid var(--red);
+}
+
+.badge-success {
+    background: var(--input-bg);
+    color: var(--green);
+    border: 1px solid var(--green);
+}
+
+.graph-safe-zone {
+    position: relative;
+    height: 180px;
+    width: 100%;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+}
+
+.graph-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.limit-line {
+    stroke: var(--red);
+    stroke-width: 1.5;
+    stroke-dasharray: 4;
+}
+
+.data-line {
+    fill: none;
+    stroke-width: 2.5;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.game-card {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background-color: var(--input-bg);
+    transition: var(--transition-smooth);
+}
+
+.game-card:hover {
+    border-color: var(--text-main);
+}
+
+.g-title {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+}
+
+.g-fps {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.g-fps span {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.g-bar-bg {
+    height: 6px;
+    background-color: var(--border);
+    border-radius: var(--radius-sm);
+    margin: 16px 0;
+    overflow: hidden;
+}
+
+.g-bar-fill {
+    height: 100%;
+    background-color: var(--text-main);
+}
+
+.g-low {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+
+.compare-header {
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.comp-side {
+    flex: 1;
+    border: 1px solid var(--border);
+    padding: 20px;
+    background: var(--input-bg);
+    border-radius: var(--radius-md);
+}
+
+.comp-side h3 {
+    font-size: 14px;
+    color: var(--text-main);
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+}
+
+.btn-vs {
+    width: 60px;
+    height: 60px;
+    background-color: var(--text-main);
+    color: var(--bg-surface);
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    border-radius: 50%; /* Оставил круглой только кнопку VS для акцента */
+    transition: var(--transition-smooth);
+}
+
+.btn-vs:hover {
+    background: var(--primary-hover);
+    transform: scale(1.05);
+}
+
+.vs-row {
+    margin-bottom: 24px;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 10px;
+}
+
+.vs-label {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 12px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.vs-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.bar-a, 
+.bar-b {
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    color: var(--bg-surface);
+}
+
+.bar-a {
+    background-color: var(--text-muted);
+}
+
+.bar-b {
+    background-color: var(--text-main);
+}
+
+/* Каталог */
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.catalog-card {
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    position: relative;
+    background: var(--input-bg);
+    transition: var(--transition-smooth);
+}
+
+.catalog-card:hover {
+    border-color: var(--text-main);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.brand-tag {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    color: var(--bg-surface);
+    border: 1px solid var(--text-main);
+}
+
+.brand-tag.NVIDIA {
+    background-color: var(--text-main);
+}
+
+.brand-tag.AMD {
+    background-color: var(--text-muted);
+}
+
+.catalog-card h4 {
+    margin: 0 0 20px 0;
+    font-size: 16px;
+    padding-right: 50px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.spec-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    border-bottom: 1px dotted var(--border);
+    padding-bottom: 4px;
+}
+
+.spec-row strong {
+    color: var(--text-main);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.price-tag {
+    margin-top: 24px;
+    font-size: 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+/* 3D Вьюер и переключатель */
+.model-switcher {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+    background: var(--input-bg);
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: var(--radius-sm);
+    padding: 4px;
+}
+
+.model-btn {
+    padding: 10px 20px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    transition: var(--transition-smooth);
+}
+
+.model-btn:hover {
+    color: var(--text-main);
+}
+
+.model-btn.active {
+    background: var(--text-main);
+    color: var(--bg-surface);
+}
+
+.viewer-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.viewer-frame {
+    width: 100%;
+    height: 550px;
+    border-radius: var(--radius-md); 
+    overflow: hidden;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+}
